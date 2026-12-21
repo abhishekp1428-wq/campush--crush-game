@@ -1,0 +1,6 @@
+{
+  "name": "Campus Crush — Games Engine",
+  "description": "Standalone, integration-ready mini-games engine for Campus Crush featuring Emoji Decode, Love Tic-Tac-Toe, Date Planner, and Love Word Search.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
