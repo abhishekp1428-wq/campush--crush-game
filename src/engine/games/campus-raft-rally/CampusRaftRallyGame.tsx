@@ -140,6 +140,7 @@ export function CampusRaftRallyGame({ onBack, onComplete, onScoreUpdate, bestSco
   const heldRef = useRef<CrewInput>({ port: false, starboard: false });
   const chargeRef = useRef({ port: 0, starboard: 0 });
   const finishedRef = useRef(false);
+  const syncReleaseLockRef = useRef(false);
   const elapsedRef = useRef(0);
 
   const finishRace = useCallback((finalRace: RaftRaceState) => {
@@ -161,6 +162,7 @@ export function CampusRaftRallyGame({ onBack, onComplete, onScoreUpdate, bestSco
     setRace(initial);
     heldRef.current = { port: false, starboard: false };
     chargeRef.current = { port: 0, starboard: 0 };
+    syncReleaseLockRef.current = false;
     elapsedRef.current = 0;
     finishedRef.current = false;
     setCharges({ port: false, starboard: false });
@@ -192,7 +194,18 @@ export function CampusRaftRallyGame({ onBack, onComplete, onScoreUpdate, bestSco
     heldRef.current = { ...heldRef.current, [side]: false };
     setCharges({ ...heldRef.current });
 
+    // A two-finger release is one shared surge, not one surge per finger.
+    if (syncReleaseLockRef.current) {
+      if (!heldRef.current.port && !heldRef.current.starboard) {
+        syncReleaseLockRef.current = false;
+        chargeRef.current = { port: 0, starboard: 0 };
+        setChargePercent({ port: 0, starboard: 0 });
+      }
+      return;
+    }
+
     const synced = ownCharge >= 0.28 && otherCharge >= 0.28;
+    if (synced) syncReleaseLockRef.current = true;
     const power = synced ? 1 : Math.max(0.18, Math.min(0.78, ownCharge * 0.72));
     const next: RaftRaceState = {
       ...raceRef.current,
