@@ -325,7 +325,7 @@ export function CampusRaftRallyGame({ onBack, onComplete, onScoreUpdate, bestSco
               <CampusRaftRallyIllustration className="h-24 w-24" />
             </div>
             <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-[#5EEAD4]/25 bg-[#0D5B5B]/35 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[#9CF4DF]">
-              <Anchor className="h-3.5 w-3.5" /> Solo captain · AI crew
+              <Anchor className="h-3.5 w-3.5" /> Solo practice · two crew controls
             </p>
             <h2 className="cc-font-display cc-text-glow mt-3 text-3xl font-bold text-[#FFF1F5] sm:text-4xl">Rally your crew.</h2>
             <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[#E5C3D8]">
@@ -338,7 +338,7 @@ export function CampusRaftRallyGame({ onBack, onComplete, onScoreUpdate, bestSco
             </div>
             <div className="mt-7 flex flex-col items-center gap-3">
               <GameButton size="lg" onClick={startRace}><Heart className="h-4 w-4 fill-current" /> Start the rally</GameButton>
-              <p className="text-[10px] text-[#AB82A5]">Single-player web game with AI crew. Online squad rooms are a separate backend integration.</p>
+              <p className="text-[10px] text-[#AB82A5]">Single-player web game. Online squad rooms are a separate backend integration.</p>
             </div>
           </div>
         </section>
