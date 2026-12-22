@@ -4,6 +4,8 @@ import { EmojiDecodeGame } from './games/emoji-decode/EmojiDecodeGame';
 import { LoveTicTacToeGame } from './games/love-tic-tac-toe/LoveTicTacToeGame';
 import { DatePlannerGame } from './games/date-planner/DatePlannerGame';
 import { LoveWordSearchGame } from './games/love-word-search/LoveWordSearchGame';
+import { CampusRaftRallyGame } from './games/campus-raft-rally/CampusRaftRallyGame';
+import { CampusRaftRallyIllustration } from './games/campus-raft-rally/CampusRaftRallyIllustration';
 import {
   DatePlannerIllustration,
   EmojiDecodeIllustration,
@@ -42,6 +44,16 @@ export const GAME_REGISTRY: Record<GameId, GameDefinition> = {
     renderIllustration: (className) =>
       createElement(DatePlannerIllustration, { className }),
   },
+  'campus-raft-rally': {
+    id: 'campus-raft-rally',
+    title: 'Campus Raft Rally',
+    subtitle: 'Steer a shared raft, dodge river hazards and time a crew sync surge.',
+    estimatedTime: '3 min',
+    mechanicLabel: 'River Rally',
+    component: CampusRaftRallyGame,
+    renderIllustration: (className) =>
+      createElement(CampusRaftRallyIllustration, { className }),
+  },
   'love-word-search': {
     id: 'love-word-search',
     title: 'Love Word Search',
@@ -59,6 +71,7 @@ export const GAME_LIST: GameDefinition[] = [
   GAME_REGISTRY['love-tic-tac-toe'],
   GAME_REGISTRY['date-planner'],
   GAME_REGISTRY['love-word-search'],
+  GAME_REGISTRY['campus-raft-rally'],
 ];
 
 export function getGameById(id: GameId): GameDefinition {
