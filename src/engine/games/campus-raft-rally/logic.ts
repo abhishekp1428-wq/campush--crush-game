@@ -60,7 +60,7 @@ export function advanceRaftRace(
   const starboardHeld = input.starboard && state.fuel > 0;
   const crewCount = Number(portHeld) + Number(starboardHeld);
   const bothHeld = crewCount === 2;
-  const steering = Number(portHeld) - Number(starboardHeld);
+  const steering = Number(starboardHeld) - Number(portHeld);
   const thrust = crewCount === 0 ? 0 : bothHeld ? 58 : 34;
   const drag = crewCount === 0 ? 9 : 3;
   const speed = clamp(state.speed + (thrust - drag + state.boost * 72) * dt, 26, 132);
