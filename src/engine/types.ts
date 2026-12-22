@@ -4,7 +4,8 @@ export type GameId =
   | 'emoji-decode'
   | 'love-tic-tac-toe'
   | 'date-planner'
-  | 'love-word-search';
+  | 'love-word-search'
+  | 'campus-raft-rally';
 
 export type GamePhase = 'loading' | 'playing' | 'result';
 
