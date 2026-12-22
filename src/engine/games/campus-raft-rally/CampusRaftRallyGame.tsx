@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
 import { Anchor, Check, Gauge, Heart, Waves, Wind } from 'lucide-react';
 import type { GameComponentProps, GamePhase } from '../../types';
 import { GameLayout } from '../../components/GameLayout';
@@ -382,7 +382,7 @@ function buildResult(race: RaftRaceState, durationSeconds: number) {
   };
 }
 
-function Rule({ icon, title, copy }: { icon: React.ReactNode; title: string; copy: string }) {
+function Rule({ icon, title, copy }: { icon: ReactNode; title: string; copy: string }) {
   return (
     <div className="rounded-2xl border border-[#FF85BE]/20 bg-[#190819]/55 p-3">
       {icon}
